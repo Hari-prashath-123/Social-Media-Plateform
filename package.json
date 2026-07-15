@@ -1,0 +1,14 @@
+{
+  "name": "social-media-plateform",
+  "version": "1.0.0",
+  "description": "Mini social media app with posts, comments, likes, follows, and profiles.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}

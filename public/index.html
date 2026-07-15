@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Plateform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="backdrop backdrop-a"></div>
+  <div class="backdrop backdrop-b"></div>
+
+  <main class="app-shell">
+    <aside class="sidebar card">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <p class="eyebrow">Mini social app</p>
+          <h1>Social Media Plateform</h1>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>Current profile</h2>
+        <label class="field-label" for="currentUserSelect">Switch user</label>
+        <select id="currentUserSelect"></select>
+        <div id="currentProfile" class="profile-preview"></div>
+      </section>
+
+      <section class="panel">
+        <h2>People to follow</h2>
+        <div id="peopleList" class="people-list"></div>
+      </section>
+    </aside>
+
+    <section class="content card">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Feed</p>
+          <h2>Share posts, comment, like, and follow.</h2>
+        </div>
+        <p class="hero-copy">A compact Express + SQLite build that keeps the social graph simple and responsive.</p>
+      </header>
+
+      <section class="composer panel">
+        <h2>Create a post</h2>
+        <form id="postForm">
+          <textarea id="postContent" rows="4" placeholder="What’s happening?"></textarea>
+          <div class="composer-actions">
+            <span id="postStatus" class="status"></span>
+            <button type="submit">Post update</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="feed-header">
+        <h2>Latest posts</h2>
+        <span id="feedCount" class="status"></span>
+      </section>
+
+      <section id="feed" class="feed"></section>
+    </section>
+  </main>
+
+  <template id="postTemplate">
+    <article class="post card">
+      <div class="post-top">
+        <div>
+          <h3 class="post-author"></h3>
+          <p class="post-handle"></p>
+        </div>
+        <time class="post-time"></time>
+      </div>
+      <p class="post-content"></p>
+      <div class="post-actions">
+        <button class="like-button"></button>
+        <button class="toggle-comments">Comments</button>
+      </div>
+      <div class="post-stats"></div>
+      <div class="comments hidden">
+        <div class="comments-list"></div>
+        <form class="comment-form">
+          <input type="text" class="comment-input" placeholder="Add a comment" />
+          <button type="submit">Reply</button>
+        </form>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>

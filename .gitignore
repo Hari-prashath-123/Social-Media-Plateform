@@ -1,0 +1,30 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Django local database
+db.sqlite3
+django-social-media/db.sqlite3
+
+# Runtime data
+social.db
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/

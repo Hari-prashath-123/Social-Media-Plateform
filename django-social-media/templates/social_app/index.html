@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Plateform - Django</title>
+  <link rel="stylesheet" href="{% static 'social_app/styles.css' %}" />
+</head>
+<body>
+  <div class="backdrop backdrop-a"></div>
+  <div class="backdrop backdrop-b"></div>
+
+  <main class="app-shell">
+    <aside class="sidebar card">
+      <div class="brand">
+        <div class="brand-mark">D</div>
+        <div>
+          <p class="eyebrow">Django edition</p>
+          <h1>Social Media Plateform</h1>
+        </div>
+      </div>
+
+      <section id="authPanel" class="panel">
+        <h2>Authentication</h2>
+        <p class="panel-copy">Register or sign in to create posts, comment, like, follow, and edit your own posts.</p>
+        <form id="authForm" class="auth-form">
+          <input type="text" id="nameInput" placeholder="Display name" />
+          <input type="text" id="usernameInput" placeholder="Username" />
+          <input type="password" id="passwordInput" placeholder="Password" />
+          <div class="auth-actions">
+            <button type="submit" data-action="login">Log in</button>
+            <button type="submit" data-action="register" class="secondary">Register</button>
+          </div>
+        </form>
+        <p id="authStatus" class="status"></p>
+      </section>
+
+      <section id="accountPanel" class="panel hidden">
+        <div class="person-top">
+          <div>
+            <h2>Current profile</h2>
+            <div id="currentUserLabel" class="handle"></div>
+          </div>
+          <button id="logoutButton" class="secondary">Log out</button>
+        </div>
+        <div id="currentProfile" class="profile-preview"></div>
+      </section>
+
+      <section id="peoplePanel" class="panel hidden">
+        <h2>People to follow</h2>
+        <div id="peopleList" class="people-list"></div>
+      </section>
+    </aside>
+
+    <section id="appContent" class="content card hidden">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Feed</p>
+          <h2>Share posts, comment, like, follow, and manage your own posts.</h2>
+        </div>
+        <p class="hero-copy">The Django stack uses session authentication and an ORM-backed data model for users, posts, comments, followers, and likes.</p>
+      </header>
+
+      <section class="composer panel">
+        <h2>Create a post</h2>
+        <form id="postForm">
+          <textarea id="postContent" rows="4" placeholder="What’s happening?"></textarea>
+          <div class="composer-actions">
+            <span id="postStatus" class="status"></span>
+            <button type="submit">Post update</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="feed-header">
+        <h2>Latest posts</h2>
+        <span id="feedCount" class="status"></span>
+      </section>
+
+      <section id="feed" class="feed"></section>
+    </section>
+  </main>
+
+  <template id="postTemplate">
+    <article class="post card">
+      <div class="post-top">
+        <div>
+          <h3 class="post-author"></h3>
+          <p class="post-handle"></p>
+        </div>
+        <time class="post-time"></time>
+      </div>
+      <p class="post-content"></p>
+      <div class="post-actions">
+        <button class="like-button" data-action="like"></button>
+        <button class="toggle-comments secondary" data-action="toggle">Comments</button>
+      </div>
+      <div class="post-management hidden">
+        <button class="edit-button secondary" data-action="edit">Edit</button>
+        <button class="delete-button danger" data-action="delete">Delete</button>
+      </div>
+      <div class="post-stats"></div>
+      <div class="comments hidden">
+        <div class="comments-list"></div>
+        <form class="comment-form">
+          <input type="text" class="comment-input" placeholder="Add a comment" />
+          <button type="submit">Reply</button>
+        </form>
+      </div>
+    </article>
+  </template>
+
+  <script src="{% static 'social_app/app.js' %}"></script>
+</body>
+</html>
